@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Product Rating Analysis</title>
+</head>
+<body>
+    <h1>Product Rating Analysis</h1>
+
+    <!-- Show message if available -->
+    {% if message %}
+        <p style="color: green;">{{ message }}</p>
+    {% endif %}
+
+    <h2>Upload CSV File</h2>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".csv" required>
+        <button type="submit">Upload</button>
+    </form>
+
+    <hr>
+
+    <h2>Run Analysis</h2>
+    <p>After uploading a valid dataset, click the button below to generate all statistics and plots.</p>
+    <form action="/analyze" method="get">
+        <button type="submit">Generate Analysis</button>
+    </form>
+</body>
+</html>

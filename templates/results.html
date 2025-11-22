@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Analysis Results</title>
+</head>
+<body>
+    <h1>Analysis Results</h1>
+
+    <h2>Summary Statistics</h2>
+    {{ summary | safe }}
+
+    <h2>Correlation Matrix</h2>
+    {{ corr | safe }}
+
+    <h2>Plots</h2>
+    {% for name, path in plots.items() %}
+        <div style="margin-bottom: 30px;">
+            <h3>{{ name | capitalize }} plot</h3>
+            <img src="/{{ path }}" alt="{{ name }} plot" style="max-width: 100%; height: auto;">
+        </div>
+    {% endfor %}
+
+    <hr>
+    <a href="/">Back to Upload</a>
+</body>
+</html>
